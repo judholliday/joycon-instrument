@@ -1,73 +1,29 @@
-# Lead Sheet - Interactive Music Notation Editor
+# Joy-Con Instrument
 
-A modern web application for creating, editing, and sharing lead sheets in traditional music notation format. Built with React, TypeScript, and VexFlow.
+A browser app that turns Nintendo Switch Joy-Cons into playable instruments.
+Built with React, TypeScript, Vite and Tailwind.
 
-## What is a Lead Sheet?
+This project started life as a tab inside the leadsheet app and was split out into its
+own repository.
 
-A lead sheet is a simplified form of musical notation used by musicians to communicate the essential elements of a song: chord progressions, key signature, and time signature. This application displays chords in traditional staff notation with guitar chord diagrams, making it easy to create professional-looking charts.
-
-## Features
-
-### Music Notation
-- **Traditional Staff Notation**: Five-line musical staff with treble clef, key signatures, and time signatures
-- **Chord Symbols**: Chord names displayed above the staff at the correct beat positions
-- **Multiple Systems**: Automatic layout with 4 measures per line
-- **Professional Layout**: First measure of each system is wider to accommodate clef and time signature
-
-### Chord Support
-- **Comprehensive Chord Library**: All standard chord types including:
-  - Major, minor, diminished, augmented
-  - Seventh chords (7, maj7, m7, dim7, m7b5)
-  - Suspended chords (sus2, sus4, 7sus4)
-  - Extended chords (9, 11, 13, maj9, m9, etc.)
-  - Add chords (add9, madd9)
-  - Slash chords (C/E, C/G, Dm/F, etc.)
-- **All Keys**: C, C#/Db, D, Eb/D#, E, F, F#/Gb, G, Ab/G#, A, Bb/A#, B
-- **Guitar Diagrams**: Visual chord diagrams with multiple voicing options
-- **Interactive Voicing Selection**: Cycle through different fingering positions
-
-### Input Methods
-- **Text Input**: Type chords with flexible syntax:
-  - `Cmaj7 for 2` (classic format)
-  - `C 4` (simplified)
-  - `Gb 2` (minimal)
-- **Voice Recognition**: Speak chords using natural language
-- **Click to Edit**: Click any chord to edit or delete
-- **Click to Add**: Click any measure to add a chord
-
-### Data Management
-- **Auto-Save**: Automatically saves to browser localStorage on every change
-- **File Export/Import**: Save and load lead sheets as `.leadsheet.json` files
-- **PDF Export**: Export professional-quality PDFs with notation and chord diagrams
-- **Persistent State**: Work is preserved across browser refreshes
-
-### Time Signatures
-- 4/4, 3/4, 2/4, 6/8
-
-## Joy-Con Instrument
-
-A second mode in the same app (the **Joy-Con Instrument** tab) turns Nintendo Switch
-Joy-Cons into playable instruments. It is self-contained and shares no state with the
-lead sheet editor.
-
-### Requirements
+## Requirements
 
 - **Chrome or Edge.** The controllers are driven over WebHID, which Firefox and Safari
   do not implement. The app detects this and says so rather than failing silently.
 - **Switch 1 Joy-Cons**, paired over Bluetooth. Switch 2 Joy-Cons changed the protocol
   and are not supported.
 
-### Connecting
+## Connecting
 
 1. Hold the small sync button on the Joy-Con rail until the lights run.
 2. Pair it in the operating system's Bluetooth settings.
-3. Open the Joy-Con Instrument tab and click **Connect a Joy-Con**, then pick it from
+3. Open the app and click **Connect a Joy-Con**, then pick it from
    the browser prompt.
 
 Granting access is remembered, so on later visits the controller is picked up
 automatically without the prompt.
 
-### Instruments
+## Instruments
 
 Each controller is assigned an instrument **independently**, so one hand can play drums
 while the other plays the synth. By default the left Joy-Con starts on drum pads and the
@@ -87,7 +43,7 @@ Shared across all three: **SR / L / R** shifts to the second row or register,
 Melodic-only: **SL / ZL / ZR** sustain, **−/+** shift octave, **stick** bends pitch and
 opens the filter, **tilt** adds vibrato.
 
-### Changing key mid-performance
+## Changing key mid-performance
 
 Hold the **stick click** and point the stick around the circle of fifths; twelve o'clock
 is C and it runs clockwise, so any key is one movement away. Releasing confirms.
@@ -104,14 +60,14 @@ single pulse for C. Two bright pulses means you landed on D.
 While the stick is selecting a key it does not also bend pitch, so the two uses of the
 stick never fight.
 
-### Tuning the air drums
+## Tuning the air drums
 
 Air drums need calibrating against how you actually swing, so the **Air** tab shows live
 motion energy next to the threshold that triggers a hit. Watch the meter while playing:
 lower the threshold if gentle swings are missed, raise it if you get phantom hits, and
 widen the zones if you keep hitting the wrong drum.
 
-### Haptic feedback
+## Haptic feedback
 
 Vibration is treated as an information channel rather than a buzz. The Joy-Con's HD
 rumble takes a frequency pair as well as an amplitude, so cues carry *pitch*, and the
@@ -134,7 +90,7 @@ step boundaries. Every rumble command is an HID output report, so firing per inp
 packet would flood the Bluetooth link and make the haptics lag the playing they
 describe.
 
-### Listening (the Listen tab)
+## Listening (the Listen tab)
 
 With a microphone connected, the app reports what the room sounds like. It needs a
 mic permission and shows an input picker, so an audio interface can be used instead of
@@ -165,7 +121,7 @@ auto gain) is off by default because it wrecks music.
 Beat *phase* is not tracked yet; the tempo figure is intended to feed the looper's clock
 when that is built.
 
-### Sound output
+## Sound output
 
 - **Built-in synthesis.** Drums are synthesized in the 808 lineage - oscillators with
   pitch drops for the skins, filtered noise for the metal - with per-voice levels and a
@@ -177,11 +133,11 @@ when that is built.
   channel 10 using the General MIDI key map. Needs a virtual port - IAC Driver on macOS,
   loopMIDI on Windows, ALSA or JACK on Linux.
 
-### Structure
+## Structure
 
 ```
 src/instrument/
-├── InstrumentView.tsx           # Layout for the instrument tab
+├── InstrumentView.tsx           # Top-level instrument layout
 ├── types.ts                     # Normalized controller model
 ├── hooks/
 │   └── useInstrument.ts         # Wires controllers, instruments, and outputs together
@@ -201,7 +157,7 @@ src/instrument/
 └── components/                  # Connect, instruments, keymap, tuning, output panels
 ```
 
-### Design notes
+## Design notes
 
 Worth knowing before changing any of this:
 
@@ -222,7 +178,7 @@ Worth knowing before changing any of this:
 - **Controller packets reach the audio path synchronously**; the live input display
   samples them on a 30fps timer so React never renders between a hit and its sound.
 
-### Not built yet
+## Not built yet
 
 A looper is the intended next step: tap tempo and free-form recording, layered patterns
 switched as scenes, per-layer undo. The event-based instrument design above exists to
@@ -230,214 +186,11 @@ support it.
 
 ## Getting Started
 
-### Prerequisites
-- Node.js (v18 or higher recommended)
-- npm or yarn
-
-### Installation
+Requires Node.js 18 or newer.
 
 ```bash
-# Install dependencies
 npm install
-
-# Start development server
-npm run dev
-
-# Build for production
+npm run dev      # http://localhost:5173/
 npm run build
-
-# Preview production build
 npm run preview
 ```
-
-### Development Server
-The app will be available at `http://localhost:5173/`
-
-## Usage
-
-### Creating a Lead Sheet
-1. Set the title, key signature, and time signature in the header
-2. Add chords using the input field: `Cmaj7 for 2`, `D 4`, etc.
-3. Click "Add Measure" to add more measures
-4. Click on any measure to add chords
-5. Click on any chord to edit or delete it
-6. Adjust chord voicings using the arrow buttons under chord diagrams
-
-### Keyboard Shortcuts
-- **Escape**: Close any open dialog (edit/add chord)
-- **Enter**: Submit chord input
-
-### Voice Input
-Click the microphone icon and speak:
-- "C major for 2 beats"
-- "D minor 7"
-- "Key of G"
-- "Time signature 3/4"
-
-## Technical Architecture
-
-### Tech Stack
-- **Frontend Framework**: React 18 with TypeScript
-- **Build Tool**: Vite 7
-- **Music Notation**: VexFlow 5.x (SVG rendering)
-- **Guitar Diagrams**: SVGuitar
-- **Chord Recognition**: Tonal.js for chord parsing
-- **Chord Database**: @tombatossals/chords-db
-- **PDF Generation**: @react-pdf/renderer
-- **State Management**: Zustand
-- **Styling**: Tailwind CSS
-
-### Project Structure
-
-```
-src/
-├── components/
-│   ├── guitar/              # Guitar chord diagram components
-│   │   ├── ChordDiagram.tsx        # Individual chord diagram with voicing selector
-│   │   └── ChordDiagramPanel.tsx   # Sidebar panel showing all unique chords
-│   ├── layout/              # App layout components
-│   │   └── Header.tsx              # Title, key, and time signature controls
-│   ├── leadsheet/           # Legacy grid-based components (deprecated)
-│   │   └── ChordInput.tsx          # Text input for adding chords
-│   ├── notation/            # Staff notation components
-│   │   ├── StaffRenderer.tsx       # Main VexFlow rendering component
-│   │   ├── ChordLegend.tsx         # Chord diagram legend above staff
-│   │   ├── ChordEditor.tsx         # Inline chord editing dialog
-│   │   ├── AddChordDialog.tsx      # Dialog for adding chords to measures
-│   │   └── utils/
-│   │       └── vexflowHelpers.ts   # Layout calculations and VexFlow utilities
-│   ├── pdf/                 # PDF export components
-│   │   ├── PDFDocument.tsx         # React-PDF document structure
-│   │   └── ExportButton.tsx        # Export to PDF button
-│   └── voice/               # Voice recognition components
-│       ├── VoiceInput.tsx          # Microphone button and voice recording
-│       └── TranscriptDisplay.tsx   # Real-time voice transcript
-├── hooks/
-│   └── useFileOperations.ts        # File save/load logic
-├── lib/
-│   ├── chordParser/                # Chord input parsing
-│   │   └── index.ts                # Parse text/voice input to chord data
-│   └── guitar/                     # Chord data and voicing logic
-│       └── index.ts                # Chord database integration
-├── store/
-│   └── leadSheetStore.ts           # Zustand store for lead sheet state
-├── types/
-│   └── index.ts                    # TypeScript type definitions
-├── App.tsx                         # Main app component with auto-save
-└── main.tsx                        # App entry point
-```
-
-### Key Data Models
-
-```typescript
-// Lead sheet structure
-interface LeadSheet {
-  title: string;
-  keySignature: string;        // 'C', 'F#', 'Bb', etc.
-  timeSignature: TimeSignature;
-  measures: Measure[];
-}
-
-interface Measure {
-  id: string;
-  chords: ChordEntry[];
-}
-
-interface ChordEntry {
-  id: string;
-  name: string;                // 'Cmaj7', 'Am', 'D7', etc.
-  beats: number;               // Duration in beats
-  voicingIndex: number;        // Selected voicing from available positions
-}
-```
-
-### State Management
-
-The application uses Zustand for global state management (`leadSheetStore.ts`):
-- **Lead Sheet Data**: Title, key, time signature, measures, chords
-- **Current Measure Index**: For auto-advancing when adding chords
-- **Voice Recognition**: Recording state and transcript
-- **Actions**: addChord, updateChord, removeChord, addMeasure, etc.
-
-### Auto-Save System
-
-Auto-save is implemented in `App.tsx`:
-- **Storage Keys**:
-  - `leadsheet-autosave`: Lead sheet data
-  - `leadsheet-voicing-state`: Chord voicing selections
-- **Load on Mount**: Restores saved state when app opens
-- **Save on Change**: Updates localStorage on every state change
-- **Clear on New**: Removes autosave when creating new lead sheet
-
-### Music Notation Rendering
-
-VexFlow is used to render traditional music notation:
-- **Measure Layout**: 4 measures per system, first measure is 250px wide, others are 150px
-- **Chord Symbol Positioning**: Calculated based on beat position within measure
-- **First Measure Offset**: 80px padding to avoid clef/key/time signature overlap
-- **Clickable Overlays**: HTML elements overlaid on SVG for interactivity
-
-### Chord Database Integration
-
-Chord diagrams use @tombatossals/chords-db:
-- **Key Normalization**: Sharp keys (C#, F#) map to "Csharp", "Fsharp" in database
-- **Chord Parsing**: Tonal.js parses chord names and returns full type names
-- **Type Mapping**: Maps Tonal types ("dominant seventh") to database suffixes ("7")
-- **Voicing Ranking**: Sorts voicings by playability (lower frets, fewer barres, more open strings)
-
-## Development Notes for AI Agents
-
-### Common Tasks
-
-#### Adding a New Chord Type
-1. Update `SUFFIX_MAP` in `src/lib/guitar/index.ts`
-2. Map Tonal.js chord type to chords-db suffix
-
-#### Modifying Layout
-1. Update constants in `src/components/notation/utils/vexflowHelpers.ts`
-2. Key constants: `MEASURE_WIDTH`, `FIRST_MEASURE_WIDTH`, `CHORD_SYMBOL_Y_OFFSET`
-
-#### Adding New Input Format
-1. Update `BEAT_PATTERNS` in `src/lib/chordParser/index.ts`
-2. Add regex pattern to match new format
-
-#### Changing Staff Rendering
-1. Modify `StaffRenderer.tsx` component
-2. VexFlow API: `Stave`, `Renderer`, `setEndBarType()`, etc.
-
-### Important Patterns
-
-1. **Type Imports**: Use `import type { }` for types due to `verbatimModuleSyntax`
-2. **Chord Click Handlers**: Use `stopPropagation()` to prevent bubbling to measure click
-3. **Z-Index Layers**: Chord symbols (z-20) > Measure areas (z-10) > SVG (base)
-4. **Measure Width**: Always use `calculateMeasureWidth(measureIndex)` for dynamic widths
-
-### Known Limitations
-
-- No melody note input (staff displays chords only)
-- No lyrics support
-- No playback of the lead sheet itself (the Joy-Con instrument is independent of it)
-- Single staff per system (no multi-instrument)
-- Voice recognition requires browser support (Web Speech API)
-
-### Testing Considerations
-
-- Test with various time signatures (3/4, 4/4, 6/8)
-- Test with all key signatures including sharps/flats
-- Test chord parsing with different input formats
-- Test auto-save across browser refreshes
-- Test PDF export with multi-page lead sheets
-
-## Browser Compatibility
-
-- Chrome/Edge: Full support (recommended)
-- Firefox: Full support
-- Safari: Full support (voice recognition may be limited)
-
-## License
-
-This project was created as a learning exercise. Feel free to use and modify as needed.
-
-## Contributing
-
-This is a personal project, but suggestions and improvements are welcome!
